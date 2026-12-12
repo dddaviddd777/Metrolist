@@ -579,6 +579,10 @@ class MusicService :
         isRunning = true
 
         setupNotificationChannel()
+        // On Android 11 and earlier a foreground service pins the notification even after a pause.
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) {
+            setForegroundServiceTimeoutMs(0L)
+        }
         // An idle session with a restored queue but no current song renders as a blank "is running" card.
         setShowNotificationForIdlePlayer(SHOW_NOTIFICATION_FOR_IDLE_PLAYER_NEVER)
 
